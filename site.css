@@ -1,0 +1,67 @@
+/* Lot Bot site: colours, type, header, footer and the shared pieces. Page layouts live in home.css, cars.css, work.css. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#171314);--ink:light-dark(#1b1618,#f6f1f1);--dim:light-dark(#655b5e,#b9adb0);--line:light-dark(#e2dcdd,#3b3335);--soft:light-dark(#f5f2f2,#221c1e);
+--red:light-dark(#a3122a,#c4263f);--deep:light-dark(#6d0a1a,#560916);--redtext:light-dark(#a3122a,#ff8b9b);
+--card:var(--bg);--card-ink:var(--ink);--acc:var(--red);--acc-ink:#fff;--r:14px;--f:"Hanken Grotesk",system-ui,sans-serif;--fd:var(--f);
+--gap:clamp(56px,9vw,128px);--side:max(20px,min(5vw,72px))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+h1,h2,h3,p,figure,ul,ol{margin:0}a{color:inherit}
+h1,h2,h3{font-weight:650;letter-spacing:-.03em;text-wrap:balance}
+h1,.h1{font-size:clamp(42px,7.2vw,88px);line-height:.98;font-weight:680;letter-spacing:-.045em}
+h2,.h2{font-size:clamp(32px,4.6vw,56px);line-height:1.03}
+h3,.h3{font-size:clamp(21px,2vw,26px);line-height:1.15;letter-spacing:-.02em}
+.lede{font-size:clamp(18px,1.7vw,22px);line-height:1.42;color:var(--dim);max-width:46ch}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}#app:focus{outline:0}
+.wrap{width:min(1280px,100%);margin-inline:auto;padding-inline:var(--side)}
+/* a page opens with .pagehead; sections breathe with .sec; full-width colour with .sec.red or .sec.soft */
+.pagehead{padding-block:clamp(36px,6vw,84px) clamp(24px,3.5vw,48px);display:grid;gap:14px}
+.sec{padding-block:var(--gap)}.sec.soft{background:var(--soft)}.sec.red{background:var(--red);color:#fff;--dim:#ffdfe4;--line:#ffffff4d;--redtext:#fff}
+.go{display:inline-flex;align-items:center;gap:.45em;min-height:44px;font-weight:650;color:var(--redtext);text-decoration:none;background:none;border:0;padding:0}
+.go::after{content:"";width:.5em;height:.5em;border:solid;border-width:2.5px 2.5px 0 0;rotate:45deg;transition:translate .2s}.go:hover::after{translate:5px 0}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:60;background:var(--bg);padding:12px}
+/* header and footer */
+#top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:8px;height:68px}
+.mark{font-weight:780;font-size:24px;letter-spacing:-.045em;text-decoration:none;margin-right:auto;color:var(--redtext);min-height:44px;display:flex;align-items:center}
+#nav{display:flex;gap:2px}#nav a{text-decoration:none;font-weight:560;padding:0 14px;min-height:44px;display:flex;align-items:center;border-radius:99px;font-size:16px}
+#nav a:hover{background:var(--soft)}#nav a[aria-current]{color:var(--redtext);font-weight:680}
+.ico{width:44px;height:44px;padding:10px;border:0;background:none;border-radius:50%}.ico:hover{background:var(--soft)}.ico svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.menu{display:none}
+@media(max-width:860px){#nav{display:none}.menu{display:block}#top .wrap{height:60px}}
+#foot{background:var(--deep);color:#fff;padding-block:clamp(44px,6vw,80px)}#foot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px}
+#foot a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none}#foot a:hover{text-decoration:underline;text-underline-offset:4px}#foot b{display:block;font-size:15px;font-weight:500;color:#f3c4cc;margin-bottom:4px}
+#foot .big{font-size:clamp(40px,7vw,84px);font-weight:760;letter-spacing:-.05em;line-height:1;margin-bottom:34px}#foot small{display:block;margin-top:34px;font-size:15px;color:#f3c4cc}
+/* the finder doubles as the phone menu */
+#finder{width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;padding:16px 0 60px;background:var(--bg);color:var(--ink);overflow:auto}#finder::backdrop{background:var(--bg)}#finder[open]{animation:rise .22s ease-out}
+.findbar{display:flex;gap:10px;margin-bottom:22px}.findbar input{font-size:20px;min-height:56px}.findbar .btn{flex:none}
+.pagelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:24px}.pagelist a{font-size:clamp(25px,3vw,34px);font-weight:660;letter-spacing:-.035em;text-decoration:none;min-height:52px;display:flex;align-items:center}.pagelist a:hover{color:var(--redtext)}
+.hits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 24px;margin-bottom:24px}.hits a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:8px 0}.hits small{display:block;color:var(--dim);font-size:15px}.hits b{font-weight:640}
+/* car pictures */
+.pic{display:block;aspect-ratio:1.6;background-color:var(--soft);background-repeat:no-repeat;border-radius:var(--r)}
+.pic.none{display:grid;place-items:center;text-align:center;padding:8px;color:var(--dim)}.pic.mini{width:84px;flex:none;border-radius:9px}.pic.none.mini{font-size:13px;line-height:1.1;overflow:hidden}
+/* controls and the engine's tool markup */
+.btn{min-height:46px;padding:9px 20px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-weight:620;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;line-height:1.15;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--ink)}.btn.pri{background:var(--red);border-color:var(--red);color:#fff}.btn.pri:hover{background:var(--deep);border-color:var(--deep)}.btn.sm{padding:7px 15px;font-size:15px;flex:none;min-height:44px}.btn[hidden]{display:none}.btn:disabled{opacity:.55}
+.sec.red .btn{border-color:transparent;background:#fff;color:#6d0a1a}.sec.red .btn.line{background:none;border-color:#fff;color:#fff}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+input,textarea,select{min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 15px;font-size:17px;width:100%}input:hover,textarea:hover,select:hover{border-color:var(--dim)}
+textarea{resize:vertical;line-height:1.5}::placeholder{color:var(--dim);opacity:1}
+.add{display:flex;gap:8px;margin-block:14px;flex-wrap:wrap}.add input{flex:1 1 180px}.add select{flex:0 1 160px}
+.rows{display:grid}.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.row.wrap{flex-wrap:wrap;width:auto;padding-inline:0}.row:last-child{border:0}.grow{flex:1}.row b{display:block;font-weight:620;line-height:1.25;overflow-wrap:anywhere}.row small{font-size:15px;color:var(--dim);display:block}.row.done b{text-decoration:line-through;opacity:.6}
+.tick{flex:none;width:44px;height:44px;padding:8px;margin-left:-8px;border:0;background:none}.tick svg{width:28px;height:28px;border:2px solid var(--dim);border-radius:50%;fill:none;stroke:transparent;stroke-width:3;padding:4px}.tick:hover svg{border-color:var(--red)}.tick[aria-checked=true] svg{background:var(--red);border-color:var(--red);stroke:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:7px 16px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:540}.chip:hover{border-color:var(--ink)}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-block:14px}.empty,.say{padding:14px 0;color:var(--dim)}
+.snip{display:grid;gap:10px;padding-block:18px;border-bottom:1px solid var(--line)}.snip .acts{margin:0}.lab{font-weight:650}.inline{display:grid;gap:5px;font-size:16px}
+.two,.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:14px}.two>div{background:var(--soft);border-radius:var(--r);padding:16px}.two b{display:block;font-size:34px;line-height:1;letter-spacing:-.04em}
+.lotpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;margin-block:14px}.lotpics img{width:100%;aspect-ratio:1.33;object-fit:cover;border-radius:var(--r);display:block}.lotpics input{margin-block:8px}
+.steps,.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.shots{grid-template-columns:repeat(3,1fr)}.steps button,.shots button{min-height:54px;padding:5px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;line-height:1.1}.steps button[aria-pressed=true],.shots button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:420px){.steps button{font-size:13px}}
+#sheet{width:min(640px,100%);max-width:none;height:min(820px,94%);max-height:none;margin:auto auto 0;padding:0;border:0;border-radius:24px 24px 0 0;background:var(--bg);color:var(--ink);overflow:hidden}#sheet[open]{display:grid;grid-template-rows:auto minmax(0,1fr);animation:rise .22s ease-out}#sheet::backdrop{background:#0008}#sheet header{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line)}#sheet h2{flex:1;font-size:24px}#sheet-body{overflow:auto;padding:8px 20px 90px}@media(min-width:760px){#sheet{margin:auto;border-radius:24px}}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 90px;visibility:hidden;background:#1b1618;color:#fff;padding:6px 8px 6px 20px;border-radius:99px;display:flex;align-items:center;gap:10px;min-height:52px;width:max-content;max-width:calc(100% - 24px);transition:translate .25s,visibility .25s;z-index:50;box-shadow:0 0 0 1px #ffffff2e}#toast.on{translate:-50% 0;visibility:visible}#toast button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#fff;color:#1b1618;font-weight:680}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+/* moving between pages: the clicked car photo grows into the next page */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}::view-transition-group(carphoto){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}#top{view-transition-name:top}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
